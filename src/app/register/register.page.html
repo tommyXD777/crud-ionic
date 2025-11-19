@@ -1,0 +1,42 @@
+<ion-content [fullscreen]="true" class="auth">
+  <div class="card">
+    <h1>Crear cuenta</h1>
+    <p class="subtitle">Regístrate para empezar</p>
+
+    <form (ngSubmit)="register()" novalidate>
+      <ion-item lines="none" class="field">
+        <ion-icon slot="start" name="mail-outline"></ion-icon>
+        <ion-input
+          type="email"
+          placeholder="Correo electrónico"
+          [(ngModel)]="email"
+          name="email"
+          autocomplete="email"
+          inputmode="email"
+          required>
+        </ion-input>
+      </ion-item>
+
+      <ion-item lines="none" class="field">
+        <ion-icon slot="start" name="lock-closed-outline"></ion-icon>
+        <ion-input
+          [type]="showPass ? 'text' : 'password'"
+          placeholder="Contraseña"
+          [(ngModel)]="password"
+          name="password"
+          autocomplete="new-password"
+          required>
+        </ion-input>
+        <ion-button fill="clear" slot="end" class="icon-btn" type="button" (click)="toggleShowPass()" aria-label="Mostrar u ocultar contraseña">
+          <ion-icon [name]="showPass ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+        </ion-button>
+      </ion-item>
+
+      <ion-button expand="block" type="submit" class="primary-btn" [disabled]="!email || !password">
+        Registrarse
+      </ion-button>
+    </form>
+
+    <p class="alt-link">¿Ya tienes cuenta? <a routerLink="/login">Inicia sesión</a></p>
+  </div>
+</ion-content>

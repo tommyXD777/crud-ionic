@@ -1,0 +1,105 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="header-toolbar">
+    <ion-title>Registro de estudiantes</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" [scrollY]="false" class="page">
+  <ion-header collapse="condense">
+    <ion-toolbar class="header-toolbar">
+      <ion-title size="large">Registro de estudiantes</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="content-wrap">
+    <div class="form-panel">
+      <!-- Filtros -->
+      <div class="filters">
+        <ion-item lines="none" class="inline-item">
+          <ion-input placeholder="Nombre" [(ngModel)]="form.nombre"></ion-input>
+        </ion-item>
+        <ion-item lines="none" class="inline-item">
+          <ion-input
+            type="number"
+            placeholder="Años"
+            [(ngModel)]="form.edad"
+          ></ion-input>
+        </ion-item>
+        <ion-item lines="none" class="inline-item">
+          <ion-input
+            placeholder="Dirección"
+            [(ngModel)]="form.direccion"
+          ></ion-input>
+        </ion-item>
+      </div>
+
+      <!-- Acciones del formulario: Crear o Actualizar/Cancelar -->
+      <div class="actions">
+        <ng-container *ngIf="!editingId; else editActions">
+          <ion-button
+            class="create-btn"
+            (click)="crearRegistro()"
+            [disabled]="!form.nombre || !form.edad || !form.direccion"
+          >
+            <ion-icon name="add-outline" slot="start"></ion-icon>
+            Crear registro
+          </ion-button>
+        </ng-container>
+        <ng-template #editActions>
+          <ion-button
+            class="create-btn update-btn"
+            (click)="actualizarRegistro()"
+            [disabled]="!form.nombre || !form.edad || !form.direccion"
+          >
+            <ion-icon name="save-outline" slot="start"></ion-icon>
+            Actualizar
+          </ion-button>
+          <ion-button class="create-btn cancel-btn" (click)="cancelarEdicion()">
+            <ion-icon name="close-circle-outline" slot="start"></ion-icon>
+            Cancelar
+          </ion-button>
+        </ng-template>
+      </div>
+    </div>
+
+    <!-- Lista de cards dinámicas con scroll propio -->
+    <div class="cards-scroll">
+      <div class="cards">
+        <ion-card class="student-card" *ngFor="let r of registros">
+          <ion-card-header>
+            <ion-card-title>{{ r.nombre }} - {{ r.edad }} años</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <p class="label">Dirección:</p>
+            <p class="address">{{ r.direccion }}</p>
+            <div class="card-actions">
+              <ion-button
+                fill="clear"
+                class="icon edit"
+                aria-label="Editar"
+                (click)="editarRegistro(r)"
+              >
+                <ion-icon name="create-outline"></ion-icon>
+              </ion-button>
+              <ion-button
+                fill="clear"
+                class="icon delete"
+                aria-label="Eliminar"
+                (click)="eliminarRegistro(r.id)"
+              >
+                <ion-icon name="trash-outline"></ion-icon>
+              </ion-button>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botón flotante fijo (cerrar sesión) -->
+  <ion-fab class="logout-fab-fixed">
+    <ion-fab-button (click)="logout()" aria-label="Cerrar sesión">
+      <ion-icon name="log-out-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

@@ -1,0 +1,101 @@
+:host {
+  --ion-font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+                     "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* Fondo y padding para no chocar con la tabbar */
+ion-content.page.settings {
+  --background: #f6f8fc;
+  --padding-bottom: calc(80px + env(safe-area-inset-bottom));
+}
+
+/* Header con título centrado (VERDE) */
+.header-toolbar { --background: #16a34a; --color: #ffffff; }
+.header-toolbar ion-title,
+.header-toolbar ion-title[size="large"] { text-align: center; width: 100%; }
+
+/* Layout */
+.content-wrap { padding: 16px; max-width: 900px; margin: 0 auto; }
+
+/* Card única */
+.card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(15,23,42,.06);
+  padding: 14px 12px;
+  color: #0f172a;
+}
+
+.section-title {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+/* Campos con borde y radio correctos */
+.field { margin-bottom: 10px; }
+
+.field::part(native) {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding-inline-start: 10px;
+  padding-inline-end: 4px;
+  transition: box-shadow .2s, border-color .2s, transform .1s;
+  overflow: hidden;
+}
+
+.field.ion-focused::part(native),
+.field.item-has-focus::part(native) {
+  border-color: #bbf7d0; /* verde muy claro */
+  box-shadow: 0 0 0 3px rgba(22,163,74,.18); /* verde suave */
+  transform: translateY(-1px);
+}
+
+.field ion-input {
+  --color: #0f172a;
+  --placeholder-color: #6b7280;
+  font-size: 15px;
+}
+
+.field ion-icon[slot="start"] { color: #64748b; }
+
+/* Campo estático */
+.field.static::part(native) { background: #f9fafb; }
+
+/* Botón del ojo */
+.icon-btn {
+  --padding-start: 6px;
+  --padding-end: 0;
+  margin-inline-end: -2px;
+  color: #64748b;
+}
+.icon-btn:hover { color: #0f172a; }
+.icon-btn ion-icon { font-size: 18px; }
+
+/* Botón GUARDAR → VERDE */
+.actions { display: flex; justify-content: flex-end; margin-top: 6px; }
+
+.primary-btn {
+  --background: #16a34a;          /* verde */
+  --background-activated: #15803d; /* verde oscuro */
+  --color: #fff;
+  --border-radius: 12px;
+}
+
+.primary-btn::part(native) {
+  border-radius: 12px;
+  transition: box-shadow .2s, transform .15s;
+}
+
+.primary-btn:hover::part(native) {
+  box-shadow: 0 6px 16px rgba(22,163,74,.22);
+  transform: translateY(-1px);
+}
+
+/* Responsive */
+@media (max-width: 520px) {
+  .card { border-radius: 12px; padding: 12px 10px; }
+}

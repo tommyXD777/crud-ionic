@@ -1,0 +1,67 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ */
+
+/* Core CSS requerido por Ionic */
+@import "@ionic/angular/css/core.css";
+
+/* CSS base para apps Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Utils opcionales */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/* Dark Mode: sigue el sistema (opcional) */
+@import "@ionic/angular/css/palettes/dark.system.css";
+
+/* Tipografía global */
+:root {
+  --ion-font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+                     "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* Toasts personalizados */
+.app-toast {
+  --background: var(--ion-color-light);
+  --color: var(--ion-color-dark);
+  --box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18), 0 2px 8px rgba(0, 0, 0, 0.08);
+  --border-radius: 14px;
+  margin: 8px;
+  padding-inline: 6px;
+  font-weight: 600;
+}
+
+.app-toast .toast-icon {
+  font-size: 20px;
+}
+
+.app-toast--success {
+  --background: #0f5132;
+  --color: #e9f7ef;
+}
+
+.app-toast--danger {
+  --background: #842029;
+  --color: #fde2e4;
+}
+
+.app-toast--info {
+  --background: #0c5460;
+  --color: #e6f7fb;
+}
+/* Fix: evita que ion-router-outlet bloquee la interacción de las páginas */
+ion-tabs > ion-router-outlet,
+ion-router-outlet {
+  display: contents !important;    /* elimina la caja del outlet, deja pasar eventos */
+  position: static !important;
+  z-index: auto !important;
+  pointer-events: auto !important;
+}

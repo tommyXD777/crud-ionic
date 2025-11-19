@@ -1,0 +1,157 @@
+:host {
+  --ion-font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+                     "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+ion-content.page { --background: #f8fafc; }
+.content-wrap { display: flex; flex-direction: column; height: 100%; }
+
+/* Panel fijo arriba */
+.form-panel { flex: 0 0 auto; position: sticky; top: 0; z-index: 2; background: #f8fafc; padding-bottom: 4px; }
+
+/* Área scrollable */
+.cards-scroll { flex: 1 1 auto; overflow: auto; min-height: 0; padding-bottom: 12px; }
+
+/* Header — AHORA VERDE */
+.header-toolbar { 
+  --background: #0ea568;   /* Verde principal */
+  --color: #ffffff;
+}
+.header-toolbar ion-title,
+.header-toolbar ion-title[size="large"] { text-align: center; width: 100%; }
+
+/* Layout */
+.content-wrap { padding: 16px; max-width: 900px; margin: 0 auto; }
+
+/* Filtros */
+.filters {
+  display: grid; grid-template-columns: 2fr 1fr 2fr; gap: 8px;
+  margin: 4px 0 8px;
+}
+.inline-item { --background: transparent; --min-height: 32px; padding: 0; }
+.inline-item::part(native) {
+  background: transparent; border: 0; border-bottom: 1.5px solid #d1d5db;
+  border-radius: 0; padding: 0 0 2px 0;
+}
+
+/* FOCUS VERDE */
+.inline-item.ion-focused::part(native), 
+.inline-item.item-has-focus::part(native) { border-bottom-color: #16a34a; }
+
+.inline-item ion-input {
+  --color: #0f172a; --placeholder-color: #94a3b8;
+  --padding-start: 0; --padding-end: 0; --padding-top: 0; --padding-bottom: 0;
+  font-size: 14px; line-height: 1.15;
+}
+
+/* Botón Crear VERDE */
+.actions { margin: 12px 0 16px; display: flex; justify-content: flex-start; }
+
+.create-btn { 
+  --border-radius: 12px; 
+  --background: #16a34a; 
+  --background-activated: #15803d; 
+  --color: #fff; 
+}
+.create-btn::part(native) { border-radius: 12px; transition: box-shadow .2s, transform .15s; }
+.create-btn:hover::part(native) { box-shadow: 0 6px 16px rgba(22,163,74,.22); transform: translateY(-1px); }
+
+/* Botón Actualizar — VERDE MÁS OSCURO */
+.update-btn { 
+  --background: #0f813d; 
+  --background-activated: #0b5e2e; 
+}
+.update-btn:hover::part(native) { box-shadow: 0 6px 16px rgba(12,130,61,.22); }
+
+/* Botón Cancelar (gris) */
+.cancel-btn { --background: #6b7280; --background-activated: #4b5563; }
+.cancel-btn:hover::part(native) { box-shadow: 0 6px 16px rgba(107,114,128,.22); }
+
+/* Cards */
+.cards { display: grid; gap: 6px; }
+
+.student-card {
+  margin: 0;
+  --background: #ffffff !important; --color: #0f172a !important;
+  border-radius: 10px; border: 1px solid #e5e7eb;
+  box-shadow: 0 3px 8px rgba(15,23,42,.05);
+  overflow: hidden;
+}
+
+.student-card::part(native) {
+  background: #ffffff !important; color: #0f172a !important;
+  border-radius: 10px; border: 1px solid #e5e7eb;
+  box-shadow: 0 3px 8px rgba(15,23,42,.05);
+}
+
+/* Padding compacto */
+.student-card ion-card-header { padding: 4px 8px; }
+.student-card ion-card-content { padding: 4px 8px; }
+
+ion-card-title { 
+  margin: 0; 
+  font-weight: 700; 
+  color: #0f172a; 
+  font-size: 15px; 
+}
+
+/* Dirección */
+.label, .address { display: inline; margin: 0; line-height: 1.25; }
+.label { font-size: 12px; color: #64748b; margin-right: 6px; }
+.address { color: #0f172a; font-size: 12px; }
+
+/* Acciones */
+.card-actions { display: flex; gap: 6px; justify-content: flex-start; margin-top: 4px; }
+.icon { --padding-start: 0; --padding-end: 0; --color: currentColor; }
+.icon ion-icon { font-size: 18px; }
+
+/* Editar VERDE */
+.icon.edit { --color: #16a34a; }
+.icon.edit::part(native) { 
+  color: #16a34a; 
+  background: rgba(22,163,74,.10); 
+  border-color: rgba(22,163,74,.22); 
+}
+.icon.edit:hover::part(native) { 
+  background: rgba(22,163,74,.18); 
+  border-color: rgba(22,163,74,.38); 
+  box-shadow: 0 2px 8px rgba(22,163,74,.25); 
+  transform: translateY(-1px); 
+}
+
+/* Eliminar rojo */
+.icon.delete { --color: #ef4444; }
+.icon.delete::part(native) { 
+  color: #ef4444; 
+  background: rgba(239,68,68,.10); 
+  border-color: rgba(239,68,68,.22); 
+}
+.icon.delete:hover::part(native) { 
+  background: rgba(239,68,68,.18); 
+  border-color: rgba(239,68,68,.38); 
+  box-shadow: 0 2px 8px rgba(239,68,68,.25); 
+  transform: translateY(-1px); 
+}
+
+/* FAB Cerrar sesión — rojo */
+ion-fab.logout-fab-fixed {
+  position: fixed; right: 16px; top: 50%; transform: translateY(-50%);
+  z-index: 1000; pointer-events: none;
+}
+
+ion-fab.logout-fab-fixed ion-fab-button {
+  pointer-events: auto;
+  --background: #ef4444; 
+  --background-activated: #dc2626; 
+  --color: #fff;
+}
+
+ion-fab.logout-fab-fixed ion-fab-button::part(native) {
+  border-radius: 50%; width: 56px; height: 56px;
+  box-shadow: 0 10px 24px rgba(239,68,68,.35);
+}
+
+/* Responsive */
+@media (max-width: 520px) {
+  .filters { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+}

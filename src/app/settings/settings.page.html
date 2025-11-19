@@ -1,0 +1,73 @@
+<ion-header [translucent]="true">
+  <ion-toolbar class="header-toolbar">
+    <ion-title>Configuración</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="page settings">
+  <div class="content-wrap">
+
+    <!-- Cuenta y seguridad en UNA sola card -->
+    <div class="card">
+      <h2 class="section-title">Cuenta y seguridad</h2>
+
+      <!-- Correo (solo lectura) -->
+      <ion-item lines="none" class="field static">
+        <ion-icon slot="start" name="mail-outline"></ion-icon>
+        <ion-input
+          type="email"
+          [readonly]="true"
+          [value]="email"
+          placeholder="Correo electrónico">
+        </ion-input>
+      </ion-item>
+
+      <!-- Contraseña actual -->
+      <ion-item lines="none" class="field">
+        <ion-icon slot="start" name="lock-closed-outline"></ion-icon>
+        <ion-input
+          [type]="showCurr ? 'text' : 'password'"
+          [(ngModel)]="currentPassword"
+          name="currentPassword"
+          placeholder="Contraseña actual">
+        </ion-input>
+        <ion-button fill="clear" slot="end" class="icon-btn" type="button" (click)="showCurr = !showCurr" aria-label="Mostrar u ocultar contraseña actual">
+          <ion-icon [name]="showCurr ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+        </ion-button>
+      </ion-item>
+
+      <!-- Nueva contraseña -->
+      <ion-item lines="none" class="field">
+        <ion-icon slot="start" name="lock-open-outline"></ion-icon>
+        <ion-input
+          [type]="showNew ? 'text' : 'password'"
+          [(ngModel)]="newPassword"
+          name="newPassword"
+          placeholder="Nueva contraseña">
+        </ion-input>
+        <ion-button fill="clear" slot="end" class="icon-btn" type="button" (click)="showNew = !showNew" aria-label="Mostrar u ocultar nueva contraseña">
+          <ion-icon [name]="showNew ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+        </ion-button>
+      </ion-item>
+
+      <!-- Confirmar contraseña -->
+      <ion-item lines="none" class="field">
+        <ion-icon slot="start" name="shield-checkmark-outline"></ion-icon>
+        <ion-input
+          [type]="showConfirm ? 'text' : 'password'"
+          [(ngModel)]="confirmPassword"
+          name="confirmPassword"
+          placeholder="Confirmar contraseña">
+        </ion-input>
+        <ion-button fill="clear" slot="end" class="icon-btn" type="button" (click)="showConfirm = !showConfirm" aria-label="Mostrar u ocultar confirmación">
+          <ion-icon [name]="showConfirm ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+        </ion-button>
+      </ion-item>
+
+      <div class="actions">
+        <ion-button class="primary-btn" (click)="save()">Guardar cambios</ion-button>
+      </div>
+    </div>
+
+  </div>
+</ion-content>

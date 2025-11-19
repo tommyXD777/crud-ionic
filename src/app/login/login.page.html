@@ -1,0 +1,62 @@
+<!-- Cabecera opcional
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Login</ion-title>
+  </ion-toolbar>
+</ion-header>
+-->
+
+<!-- Sin header para un look más limpio -->
+<ion-content [fullscreen]="true" class="auth">
+  <div class="card">
+    <h1>Bienvenido</h1>
+    <p class="subtitle">Inicia sesión para continuar</p>
+
+    <form (ngSubmit)="login()" novalidate>
+      <ion-item class="field" lines="none">
+        <ion-icon slot="start" name="mail-outline"></ion-icon>
+        <ion-input
+          type="email"
+          placeholder="Correo electrónico"
+          [(ngModel)]="email"
+          name="email"
+          autocomplete="email"
+          inputmode="email"
+          required>
+        </ion-input>
+      </ion-item>
+
+      <ion-item class="field" lines="none">
+        <ion-icon slot="start" name="lock-closed-outline"></ion-icon>
+        <ion-input
+          [type]="showPass ? 'text' : 'password'"
+          placeholder="Contraseña"
+          [(ngModel)]="password"
+          name="password"
+          autocomplete="current-password"
+          required>
+        </ion-input>
+        <ion-button fill="clear" slot="end" class="icon-btn" type="button" (click)="showPass = !showPass" aria-label="Mostrar u ocultar contraseña">
+          <ion-icon [name]="showPass ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+        </ion-button>
+      </ion-item>
+
+      <div class="actions">
+        <a routerLink="/forgot-password" class="forgot">¿Olvidaste tu contraseña?</a>
+      </div>
+
+      <ion-button expand="block" type="submit" class="primary-btn" [disabled]="!email || !password">
+        Entrar
+      </ion-button>
+
+      <div class="divider"><span>o</span></div>
+
+      <ion-button expand="block" fill="outline" class="oauth-btn google" type="button" (click)="loginWithGoogle()">
+        <img class="google-logo" src="https://developers.google.com/identity/images/g-logo.png" alt="Google" />
+        Entrar con Google
+      </ion-button>
+    </form>
+
+    <p class="register">¿No tienes cuenta? <a routerLink="/register">Regístrate aquí</a></p>
+  </div>
+</ion-content>

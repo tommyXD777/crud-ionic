@@ -1,0 +1,25 @@
+:host {
+  --ion-font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+                     "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+ion-tab-bar {
+  --background: #ffffff;
+  --color: #64748b;          /* color por defecto */
+  --color-selected: #16a34a; /* VERDE activo */
+  border-top: 1px solid #e5e7eb;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+ion-tab-button {
+  --ripple-color: rgba(22, 163, 74, .2); /* ripple verde */
+}
+
+ion-tab-button ion-icon {
+  font-size: 22px;
+}
+
+ion-tab-button ion-label {
+  font-size: 11px;
+  margin-top: 2px;
+}

@@ -1,0 +1,7 @@
+{
+  "name": "crudIonic",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

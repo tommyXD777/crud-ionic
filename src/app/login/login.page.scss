@@ -1,0 +1,104 @@
+/* Fondo general */
+.auth {
+  --background: linear-gradient(135deg, #fff9c4, #ffe082);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+}
+
+/* Tarjeta moderna */
+.card {
+  background: #ffffffcc;
+  backdrop-filter: blur(12px);
+  border-radius: 18px;
+  padding: 30px;
+  width: 100%;
+  max-width: 380px;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.15);
+  border: 1px solid rgba(255, 204, 0, 0.4);
+  text-align: center;
+}
+
+/* Títulos */
+.card h1 {
+  font-size: 28px;
+  font-weight: 800;
+  color: #5a4500;
+}
+
+.subtitle {
+  margin-top: -5px;
+  margin-bottom: 25px;
+  color: #7a6000;
+  font-size: 15px;
+}
+
+/* Estilo de Inputs tipo “Minimal Floating” */
+.field {
+  --background: transparent;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #c9a200;
+  border-radius: 0;
+  padding-bottom: 4px;
+}
+
+.field ion-icon {
+  color: #c9a200;
+}
+
+.field ion-input {
+  color: #4d3c00;
+}
+
+/* Botón principal */
+.primary-btn {
+  --background: #fbc02d;
+  --background-hover: #e0a800;
+  --border-radius: 25px;
+  color: #4a3b00;
+  font-weight: 700;
+  height: 48px;
+  margin-top: 10px;
+  font-size: 16px;
+}
+
+/* Separador */
+.divider {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.divider span {
+  padding: 0 14px;
+  color: #a37e00;
+  font-weight: 600;
+}
+
+/* Botón Google minimal */
+.oauth-btn.google {
+  --border-color: #c9a200;
+  border-radius: 25px;
+  height: 48px;
+  background: #fffde7;
+  color: #6b5200;
+  font-weight: 600;
+}
+
+.google-logo {
+  width: 20px;
+  margin-right: 10px;
+}
+
+/* Texto inferior */
+.register {
+  margin-top: 22px;
+  color: #6b5200;
+  font-size: 14px;
+}
+
+.register a {
+  font-weight: 700;
+  color: #b48800;
+}
